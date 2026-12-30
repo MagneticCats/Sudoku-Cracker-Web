@@ -40,8 +40,8 @@ export function createSavedScreen({ onOpen, onDelete, onBack, onNew }) {
 
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
-    deleteButton.className = "pill danger";
-    deleteButton.textContent = "Delete";
+    deleteButton.className = "tool delete";
+    deleteButton.innerHTML = '<svg><use href="#icon-delete"/></svg><span>Delete</span>';
     deleteButton.setAttribute("aria-label", `Delete sudoku from ${when}`);
     deleteButton.addEventListener("click", () => onDelete(entry));
 

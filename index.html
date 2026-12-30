@@ -10,6 +10,24 @@
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
+  <!-- The icons, drawn for this app. Buttons show them with <use href="#icon-name"> -->
+  <svg width="0" height="0" class="icon-library" aria-hidden="true">
+    <symbol id="icon-solve" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="3"/>
+      <path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke-width="1.2"/>
+      <path class="bolt" d="M14.5 1.5 5.5 13.200h5.200L8.6 22.5 18.5 10h-5.600z"/>
+    </symbol>
+    <symbol id="icon-solution" viewBox="0 0 24 24">
+      <path d="M19 9V5.500A2.5 2.5 0 0 0 16.5 3h-10A2.5 2.5 0 0 0 4 5.500v13A2.5 2.5 0 0 0 6.5 21H10M8 8h7M8 12h3"/>
+      <circle cx="15.5" cy="15.5" r="3.5"/>
+      <path d="m18.2 18.2 3 3"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19zM14.5 6l3.5 3.5"/></symbol>
+    <symbol id="icon-saved" viewBox="0 0 24 24"><path d="M3 6.500A1.5 1.5 0 0 1 4.5 5H9l2 2.500h8.500A1.5 1.5 0 0 1 21 9v8.500a1.5 1.5 0 0 1-1.5 1.500h-15A1.5 1.5 0 0 1 3 17.500z"/></symbol>
+    <symbol id="icon-new" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
+    <symbol id="icon-delete" viewBox="0 0 24 24"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.5 7 20h10l1-13.500M10 10.500v5.500M14 10.500v5.5"/></symbol>
+  </svg>
   <main id="entry-screen">
     <h1>Enter sudoku to solve:</h1>
     <p id="count" class="subtitle" aria-live="polite"></p>
@@ -22,9 +40,9 @@
     </div>
 
     <div class="menu">
-      <button id="solve" type="button" class="pill">Solve</button>
-      <button id="saved" type="button" class="pill">Saved</button>
-      <button id="new" type="button" class="pill">New</button>
+      <button id="solve" type="button" class="tool"><svg><use href="#icon-solve"/></svg><span>Solve</span></button>
+      <button id="saved" type="button" class="tool"><svg><use href="#icon-saved"/></svg><span>Saved</span></button>
+      <button id="new" type="button" class="tool"><svg><use href="#icon-new"/></svg><span>New</span></button>
     </div>
   </main>
 
@@ -39,10 +57,10 @@
     </div>
 
     <div class="menu">
-      <button id="mode" type="button" class="pill"></button>
-      <button id="edit" type="button" class="pill">Edit</button>
-      <button id="solution-saved" type="button" class="pill">Saved</button>
-      <button id="solution-new" type="button" class="pill">New</button>
+      <button id="mode" type="button" class="tool"><svg><use href="#icon-solution"/></svg><span></span></button>
+      <button id="edit" type="button" class="tool"><svg><use href="#icon-edit"/></svg><span>Edit</span></button>
+      <button id="solution-saved" type="button" class="tool"><svg><use href="#icon-saved"/></svg><span>Saved</span></button>
+      <button id="solution-new" type="button" class="tool"><svg><use href="#icon-new"/></svg><span>New</span></button>
     </div>
   </main>
 
@@ -52,8 +70,8 @@
     <ul id="saved-list"></ul>
 
     <div class="menu">
-      <button id="saved-back" type="button" class="pill">Back</button>
-      <button id="saved-new" type="button" class="pill">New</button>
+      <button id="saved-back" type="button" class="tool"><svg><use href="#icon-back"/></svg><span>Back</span></button>
+      <button id="saved-new" type="button" class="tool"><svg><use href="#icon-new"/></svg><span>New</span></button>
     </div>
   </main>
 
