@@ -10,6 +10,6 @@ On a Mac, with nothing to install:
 
 ## Previewing the app
 
-    ./preview.sh
+Double-click `preview.command` in Finder. It opens the app in your default browser.
 
-Then open http://localhost:8000 in your browser.
+To stop it, press Control-C in the Terminal window that appeared, or close that window.
