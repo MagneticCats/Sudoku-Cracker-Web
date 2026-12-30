@@ -1,20 +1,5 @@
 import { solve } from "../src/solver.js";
-
-let failures = 0;
-
-function test(name, body) {
-  try {
-    body();
-    print(`PASS  ${name}`);
-  } catch (error) {
-    failures += 1;
-    print(`FAIL  ${name}\n      ${error.message}`);
-  }
-}
-
-function check(condition, message) {
-  if (!condition) throw new Error(message);
-}
+import { check, test } from "./testing.js";
 
 // Puzzles are written as 81 digits, row by row, with 0 for an empty cell.
 const parse = (text) => [...text].map(Number);
@@ -106,6 +91,3 @@ test("never returns an invalid grid across 2,000 altered puzzles", () => {
   }
   check(solved > 0 && unsolvable > 0, "the test did not cover both outcomes");
 });
-
-print(failures ? `\n${failures} failed` : "\nAll tests passed");
-if (failures) throw new Error("Tests failed"); // Makes the script exit with an error code

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku Cracker</title>
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Enter sudoku to solve:</h1>
+    <p id="count" aria-live="polite"></p>
+
+    <div id="grid" role="group" aria-label="Sudoku grid"></div>
+
+    <div id="entry">
+      <p id="message" aria-live="polite"></p>
+      <div id="options" role="group" aria-label="Values" hidden></div>
+    </div>
+
+    <button id="new" type="button">New</button>
+  </main>
+
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <form method="dialog">
+      <h2 id="new-title">Start a new sudoku?</h2>
+      <p>The numbers you entered will be cleared.</p>
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="clear" class="danger">Clear grid</button>
+    </form>
+  </dialog>
+</body>
+</html>

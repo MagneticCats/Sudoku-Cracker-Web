@@ -1,0 +1,113 @@
+/* Colours from the original iOS app */
+:root {
+  --light-blue: #00e0ff;
+  --blue: #1356cc;
+  --orange: #fd7740;
+  --red: #cd2e14;
+  --black: #141414;
+
+  color-scheme: light dark;
+  --background: #fff;
+  --text: var(--black);
+  --warning: var(--red);
+
+  /* Everything scales with the cells, which shrink so the whole page fits on screen.
+     The page is about 12.5 cells tall, plus 210px of text, buttons and spacing. */
+  --cell: min(9.2vw, 52px, max(26px, (100vh - 210px) / 12.5));
+  --gap: calc(var(--cell) * 0.13);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000;
+    --text: #fff;
+    --warning: var(--orange);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  text-align: center;
+}
+
+h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
+p { margin: 4px 0; }
+#count { margin-bottom: 14px; font-weight: 600; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation; /* No double-tap zoom while entering numbers */
+}
+
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+#grid, .box { display: grid; grid-template-columns: repeat(3, auto); }
+#grid { gap: calc(var(--gap) * 2.6); }
+.box { gap: var(--gap); }
+
+.cell, .option {
+  width: var(--cell);
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--cell) * 0.14);
+  font-size: calc(var(--cell) * 0.62);
+  line-height: 1;
+}
+
+.cell { background: var(--blue); color: #fff; font-weight: 800; }
+.cell.filled { background: var(--light-blue); color: var(--black); font-weight: 400; }
+.cell[aria-pressed="true"] { background: var(--orange); color: var(--black); }
+
+/* Room is kept for the options, so the page doesn't jump when they appear */
+#entry { min-height: calc(var(--cell) * 2 + 60px); padding-top: 14px; }
+#message { margin-bottom: 10px; }
+#message.warning { color: var(--warning); font-weight: 600; }
+
+#options {
+  display: grid;
+  grid-template-columns: repeat(9, var(--cell));
+  gap: var(--gap);
+}
+.option { background: var(--orange); color: #000; }
+.option[aria-pressed="true"] { background: var(--light-blue); }
+.option.unavailable { visibility: hidden; }
+.option.clear { grid-column: 4 / 7; width: 100%; font-size: 1rem; }
+
+#new, dialog button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 3px solid var(--blue);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+}
+#new:disabled { opacity: 0.4; cursor: default; }
+
+dialog {
+  max-width: 320px;
+  border: 3px solid var(--blue);
+  border-radius: 18px;
+  background: var(--background);
+  color: var(--text);
+  text-align: center;
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+dialog h2 { margin: 0 0 8px; font-size: 1.15rem; }
+dialog button { margin: 12px 4px 0; }
+dialog .danger { border-color: var(--red); }
