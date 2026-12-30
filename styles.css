@@ -45,7 +45,8 @@ main {
 
 h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
 p { margin: 4px 0; }
-#count { margin-bottom: 14px; font-weight: 600; }
+.subtitle { min-height: 1.2em; margin-bottom: 14px; line-height: 1.2; font-weight: 600; }
+.warning { color: var(--warning); font-weight: 600; }
 
 button {
   font: inherit;
@@ -55,8 +56,8 @@ button {
 
 button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
-#grid, .box { display: grid; grid-template-columns: repeat(3, auto); }
-#grid { gap: calc(var(--gap) * 2.6); }
+.grid, .box { display: grid; grid-template-columns: repeat(3, auto); }
+.grid { gap: calc(var(--gap) * 2.6); }
 .box { gap: var(--gap); }
 
 .cell, .option {
@@ -70,13 +71,13 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 }
 
 .cell { background: var(--blue); color: #fff; font-weight: 800; }
-.cell.filled { background: var(--light-blue); color: var(--black); font-weight: 400; }
+.cell.given { background: var(--light-blue); color: var(--black); font-weight: 400; }
+.cell.unsolved { color: var(--red); }
 .cell[aria-pressed="true"] { background: var(--orange); color: var(--black); }
 
 /* Room is kept for the options, so the page doesn't jump when they appear */
-#entry { min-height: calc(var(--cell) * 2 + 60px); padding-top: 14px; }
+.below-grid { min-height: calc(var(--cell) * 2 + 60px); padding-top: 14px; }
 #message { margin-bottom: 10px; }
-#message.warning { color: var(--warning); font-weight: 600; }
 
 #options {
   display: grid;
@@ -88,16 +89,18 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .option.unavailable { visibility: hidden; }
 .option.clear { grid-column: 4 / 7; width: 100%; font-size: 1rem; }
 
-#new, dialog button {
+.menu { display: flex; gap: 8px; }
+
+.menu button, dialog button {
   min-height: 44px;
-  padding: 0 22px;
+  padding: 0 min(22px, 4.5vw);
   border: 3px solid var(--blue);
   border-radius: 999px;
   background: transparent;
   color: var(--text);
   font-weight: 600;
 }
-#new:disabled { opacity: 0.4; cursor: default; }
+.menu button:disabled { opacity: 0.4; cursor: default; }
 
 dialog {
   max-width: 320px;

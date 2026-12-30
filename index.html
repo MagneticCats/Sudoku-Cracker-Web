@@ -10,18 +10,38 @@
   <script type="module" src="src/app.js"></script>
 </head>
 <body>
-  <main>
+  <main id="entry-screen">
     <h1>Enter sudoku to solve:</h1>
-    <p id="count" aria-live="polite"></p>
+    <p id="count" class="subtitle" aria-live="polite"></p>
 
-    <div id="grid" role="group" aria-label="Sudoku grid"></div>
+    <div id="grid" class="grid" role="group" aria-label="Sudoku grid"></div>
 
-    <div id="entry">
+    <div class="below-grid">
       <p id="message" aria-live="polite"></p>
       <div id="options" role="group" aria-label="Values" hidden></div>
     </div>
 
-    <button id="new" type="button">New</button>
+    <div class="menu">
+      <button id="solve" type="button">Solve</button>
+      <button id="new" type="button">New</button>
+    </div>
+  </main>
+
+  <main id="solution-screen" hidden>
+    <h1 id="solution-title" aria-live="polite"></h1>
+    <p class="subtitle"></p>
+
+    <div id="solution-grid" class="grid" role="group" aria-label="Solved sudoku grid"></div>
+
+    <div class="below-grid">
+      <p id="hint"></p>
+    </div>
+
+    <div class="menu">
+      <button id="mode" type="button"></button>
+      <button id="edit" type="button">Edit</button>
+      <button id="solution-new" type="button">New</button>
+    </div>
   </main>
 
   <dialog id="new-dialog" aria-labelledby="new-title">
