@@ -89,18 +89,18 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .option.unavailable { visibility: hidden; }
 .option.clear { grid-column: 4 / 7; width: 100%; font-size: 1rem; }
 
-.menu { display: flex; gap: 8px; }
+.menu { display: flex; gap: min(8px, 1.6vw); }
 
-.menu button, dialog button {
+.pill {
   min-height: 44px;
-  padding: 0 min(22px, 4.5vw);
+  padding: 0 min(22px, 3.4vw);
   border: 3px solid var(--blue);
   border-radius: 999px;
   background: transparent;
   color: var(--text);
   font-weight: 600;
 }
-.menu button:disabled { opacity: 0.4; cursor: default; }
+.pill:disabled { opacity: 0.4; cursor: default; }
 
 dialog {
   max-width: 320px;
@@ -113,4 +113,36 @@ dialog {
 dialog::backdrop { background: rgb(0 0 0 / 0.5); }
 dialog h2 { margin: 0 0 8px; font-size: 1.15rem; }
 dialog button { margin: 12px 4px 0; }
-dialog .danger { border-color: var(--red); }
+.danger { border-color: var(--red); }
+
+/* Saved sudokus. The menu stays in reach at the bottom, however long the list is */
+#saved-screen { padding-bottom: 90px; }
+#saved-screen .menu {
+  position: fixed;
+  inset: auto 0 0;
+  justify-content: center;
+  padding: 12px;
+  background: var(--background);
+}
+#saved-title { outline: none; }
+#saved-list { margin: 0; padding: 0; list-style: none; }
+#saved-list li { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.open {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.small { --cell: 22px; --gap: 3px; }
+.small .cell { display: grid; place-items: center; font-size: 15px; }
+
+/* Only the narrowest phones, where the saved list would otherwise be too wide */
+@media (max-width: 359px) {
+  .small { --cell: 18px; }
+  .small .cell { font-size: 12px; }
+}

@@ -3,7 +3,7 @@
 import { createGrid } from "./grid-view.js";
 import { allRevealed, isShown, newSolution, reveal, toggleMode } from "./solution.js";
 
-export function createSolutionScreen({ onEdit, onNew }) {
+export function createSolutionScreen({ onEdit, onSaved, onNew }) {
   const titleElement = document.querySelector("#solution-title");
   const hintElement = document.querySelector("#hint");
   const modeButton = document.querySelector("#mode");
@@ -43,10 +43,15 @@ export function createSolutionScreen({ onEdit, onNew }) {
 
   modeButton.addEventListener("click", () => update(toggleMode(state)));
   document.querySelector("#edit").addEventListener("click", onEdit);
+  document.querySelector("#solution-saved").addEventListener("click", onSaved);
   document.querySelector("#solution-new").addEventListener("click", onNew);
 
   return {
     focus: () => gridView.focus(),
-    solve: (puzzle) => update(newSolution(puzzle)),
+    // Returns whether the puzzle could be solved
+    solve(puzzle) {
+      update(newSolution(puzzle));
+      return state.solvable;
+    },
   };
 }

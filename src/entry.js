@@ -3,7 +3,7 @@
 
 import { DIGITS, fits } from "./rules.js";
 
-export const newEntry = () => ({ grid: Array(81).fill(0), selected: null });
+export const newEntry = (grid = Array(81).fill(0)) => ({ grid, selected: null });
 
 export const optionsFor = (grid, cell) => DIGITS.filter((digit) => fits(grid, cell, digit));
 

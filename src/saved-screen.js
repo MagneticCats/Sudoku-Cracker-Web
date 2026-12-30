@@ -1,0 +1,66 @@
+// The list of saved sudokus.
+
+import { countEntries } from "./entry.js";
+import { layOutBoxes } from "./grid-view.js";
+
+const formatDate = (time) => {
+  const date = new Date(time);
+  return `${date.toLocaleTimeString([], { timeStyle: "short" })}, ${date.toLocaleDateString([], { dateStyle: "long" })}`;
+};
+
+// Shows only the numbers the user entered, so the list doesn't give away the solution
+function makeSmallGrid(grid) {
+  const element = document.createElement("span");
+  element.className = "grid small";
+  element.setAttribute("aria-hidden", "true"); // The button's label describes it instead
+  layOutBoxes(element, grid.map((digit) => {
+    const cell = document.createElement("span");
+    cell.className = digit ? "cell given" : "cell";
+    cell.textContent = digit || "–";
+    return cell;
+  }));
+  return element;
+}
+
+export function createSavedScreen({ onOpen, onDelete, onBack, onNew }) {
+  const titleElement = document.querySelector("#saved-title");
+  const listElement = document.querySelector("#saved-list");
+  const emptyElement = document.querySelector("#saved-empty");
+
+  function makeItem(entry) {
+    const when = formatDate(entry.created);
+    const count = countEntries(entry.grid);
+
+    const openButton = document.createElement("button");
+    openButton.type = "button";
+    openButton.className = "open";
+    openButton.setAttribute("aria-label", `Open sudoku from ${when}, ${count} value${count === 1 ? "" : "s"}`);
+    openButton.append(makeSmallGrid(entry.grid), when);
+    openButton.addEventListener("click", () => onOpen(entry));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "pill danger";
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", `Delete sudoku from ${when}`);
+    deleteButton.addEventListener("click", () => onDelete(entry));
+
+    const item = document.createElement("li");
+    item.append(openButton, deleteButton);
+    return item;
+  }
+
+  document.querySelector("#saved-back").addEventListener("click", onBack);
+  document.querySelector("#saved-new").addEventListener("click", onNew);
+
+  return {
+    focus: () => titleElement.focus(),
+    show(entries, canSave) {
+      listElement.replaceChildren(...entries.map(makeItem));
+      emptyElement.hidden = entries.length > 0 && canSave;
+      emptyElement.textContent = canSave
+        ? "No saved sudokus yet."
+        : "Your browser isn't letting the app save sudokus.";
+    },
+  };
+}

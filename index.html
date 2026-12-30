@@ -22,8 +22,9 @@
     </div>
 
     <div class="menu">
-      <button id="solve" type="button">Solve</button>
-      <button id="new" type="button">New</button>
+      <button id="solve" type="button" class="pill">Solve</button>
+      <button id="saved" type="button" class="pill">Saved</button>
+      <button id="new" type="button" class="pill">New</button>
     </div>
   </main>
 
@@ -38,18 +39,30 @@
     </div>
 
     <div class="menu">
-      <button id="mode" type="button"></button>
-      <button id="edit" type="button">Edit</button>
-      <button id="solution-new" type="button">New</button>
+      <button id="mode" type="button" class="pill"></button>
+      <button id="edit" type="button" class="pill">Edit</button>
+      <button id="solution-saved" type="button" class="pill">Saved</button>
+      <button id="solution-new" type="button" class="pill">New</button>
     </div>
   </main>
 
-  <dialog id="new-dialog" aria-labelledby="new-title">
+  <main id="saved-screen" hidden>
+    <h1 id="saved-title" tabindex="-1">Saved Sudokus</h1>
+    <p id="saved-empty"></p>
+    <ul id="saved-list"></ul>
+
+    <div class="menu">
+      <button id="saved-back" type="button" class="pill">Back</button>
+      <button id="saved-new" type="button" class="pill">New</button>
+    </div>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
     <form method="dialog">
-      <h2 id="new-title">Start a new sudoku?</h2>
-      <p>The numbers you entered will be cleared.</p>
-      <button value="cancel" autofocus>Cancel</button>
-      <button value="clear" class="danger">Clear grid</button>
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <button value="cancel" class="pill" autofocus>Cancel</button>
+      <button id="confirm-action" value="yes" class="pill danger"></button>
     </form>
   </dialog>
 </body>
