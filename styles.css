@@ -1,4 +1,4 @@
-/* Colours from the original iOS app */
+/* Colours from the original iOS app, kept the same in dark mode as it did */
 :root {
   --light-blue: #00e0ff;
   --blue: #1356cc;
@@ -10,8 +10,6 @@
   color-scheme: light dark;
   --background: #fff;
   --text: var(--black);
-  --warning: var(--red);
-  --icon: var(--gray);
 
   /* Everything scales with the cells, which shrink so the whole page fits on screen.
      The page is about 12.5 cells tall, plus 238px of text, buttons and spacing. */
@@ -23,8 +21,6 @@
   :root {
     --background: #000;
     --text: #fff;
-    --warning: var(--orange);
-    --icon: #8fb0f0; /* The gray above, lightened to stand out on black */
   }
 }
 
@@ -49,7 +45,7 @@ main {
 h1 { margin: 0; font-size: 1.35rem; font-weight: 600; }
 p { margin: 4px 0; }
 .subtitle { min-height: 1.2em; margin-bottom: 14px; line-height: 1.2; font-weight: 600; }
-.warning { color: var(--warning); font-weight: 600; }
+.warning { color: var(--red); font-weight: 600; }
 
 button {
   font: inherit;
@@ -116,8 +112,8 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
   font-weight: 600;
 }
 .tool:disabled { opacity: 0.4; cursor: default; }
-.tool svg { width: 28px; height: 28px; color: var(--icon); }
-.delete svg { color: var(--warning); }
+.tool svg { width: 28px; height: 28px; color: var(--gray); }
+.delete svg { color: var(--red); }
 
 symbol {
   fill: none;
