@@ -1,7 +1,19 @@
-// The 9x9 grid of buttons used by both screens.
+// The 9x9 grids shown on the screens.
 
 import { move } from "./entry.js";
 
+// Arranges 81 cell elements as three rows of three boxes, each holding nine cells
+export function layOutBoxes(element, cells) {
+  for (let box = 0; box < 9; box++) {
+    const boxElement = document.createElement("span");
+    boxElement.className = "box";
+    const firstCell = Math.floor(box / 3) * 27 + (box % 3) * 3;
+    for (let i = 0; i < 9; i++) boxElement.append(cells[firstCell + Math.floor(i / 3) * 9 + (i % 3)]);
+    element.append(boxElement);
+  }
+}
+
+// Makes the grid of buttons used to enter sudokus and show solutions.
 // onTap(cell) runs when a cell is tapped, or when Enter or Space is pressed on it.
 // onKey(key, cell) runs for other keys, and returns true if it used the key.
 export function createGrid(element, { onTap, onArrow = () => {}, onKey = () => false }) {
@@ -19,14 +31,7 @@ export function createGrid(element, { onTap, onArrow = () => {}, onKey = () => f
     return button;
   });
 
-  // Three rows of three boxes, each holding nine cells
-  for (let box = 0; box < 9; box++) {
-    const boxElement = document.createElement("div");
-    boxElement.className = "box";
-    const firstCell = Math.floor(box / 3) * 27 + (box % 3) * 3;
-    for (let i = 0; i < 9; i++) boxElement.append(cells[firstCell + Math.floor(i / 3) * 9 + (i % 3)]);
-    element.append(boxElement);
-  }
+  layOutBoxes(element, cells);
 
   function focus(cell = focusCell) {
     cells[focusCell].tabIndex = -1;

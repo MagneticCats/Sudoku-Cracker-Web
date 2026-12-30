@@ -4,14 +4,14 @@ import { choose, clear, countEntries, newEntry, optionsFor, select } from "./ent
 import { createGrid } from "./grid-view.js";
 import { DIGITS } from "./rules.js";
 
-export function createEntryScreen({ onSolve, onNew }) {
+export function createEntryScreen({ grid: startingGrid, onChange, onSolve, onSaved, onNew }) {
   const countElement = document.querySelector("#count");
   const messageElement = document.querySelector("#message");
   const optionsElement = document.querySelector("#options");
   const solveButton = document.querySelector("#solve");
   const newButton = document.querySelector("#new");
 
-  let state = newEntry();
+  let state = newEntry(startingGrid);
 
   const gridView = createGrid(document.querySelector("#grid"), {
     // Tapping the selected cell again deselects it
@@ -53,7 +53,9 @@ export function createEntryScreen({ onSolve, onNew }) {
   }
 
   function update(newState) {
+    const changed = newState.grid !== state.grid;
     state = newState;
+    if (changed) onChange(state.grid);
     render();
   }
 
@@ -93,14 +95,13 @@ export function createEntryScreen({ onSolve, onNew }) {
     update(select(state, null));
     onSolve(state.grid);
   });
+  document.querySelector("#saved").addEventListener("click", onSaved);
   newButton.addEventListener("click", onNew);
 
   render();
   return {
     focus: () => gridView.focus(),
-    reset() {
-      update(newEntry());
-      gridView.focus(0);
-    },
+    grid: () => state.grid,
+    load: (grid) => update(newEntry(grid)), // An empty grid if none is given
   };
 }
