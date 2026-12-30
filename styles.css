@@ -5,15 +5,17 @@
   --orange: #fd7740;
   --red: #cd2e14;
   --black: #141414;
+  --gray: #3e5d99;
 
   color-scheme: light dark;
   --background: #fff;
   --text: var(--black);
   --warning: var(--red);
+  --icon: var(--gray);
 
   /* Everything scales with the cells, which shrink so the whole page fits on screen.
-     The page is about 12.5 cells tall, plus 210px of text, buttons and spacing. */
-  --cell: min(9.2vw, 52px, max(26px, (100vh - 210px) / 12.5));
+     The page is about 12.5 cells tall, plus 238px of text, buttons and spacing. */
+  --cell: min(9.2vw, 52px, max(26px, (100vh - 238px) / 12.5));
   --gap: calc(var(--cell) * 0.13);
 }
 
@@ -22,6 +24,7 @@
     --background: #000;
     --text: #fff;
     --warning: var(--orange);
+    --icon: #8fb0f0; /* The gray above, lightened to stand out on black */
   }
 }
 
@@ -89,7 +92,42 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .option.unavailable { visibility: hidden; }
 .option.clear { grid-column: 4 / 7; width: 100%; font-size: 1rem; }
 
-.menu { display: flex; gap: min(8px, 1.6vw); }
+.menu {
+  display: flex;
+  gap: 6px;
+  padding: 4px 18px;
+  border: 3px solid var(--blue);
+  border-radius: 999px;
+  background: var(--background);
+}
+
+/* A menu button: an icon above its label */
+.tool {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 58px;
+  padding: 6px 2px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.tool:disabled { opacity: 0.4; cursor: default; }
+.tool svg { width: 28px; height: 28px; color: var(--icon); }
+.delete svg { color: var(--warning); }
+
+symbol {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-library { position: absolute; }
+.bolt { fill: var(--orange); stroke: var(--background); stroke-width: 2.4; paint-order: stroke; }
 
 .pill {
   min-height: 44px;
@@ -100,7 +138,6 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
   color: var(--text);
   font-weight: 600;
 }
-.pill:disabled { opacity: 0.4; cursor: default; }
 
 dialog {
   max-width: 320px;
@@ -116,13 +153,10 @@ dialog button { margin: 12px 4px 0; }
 .danger { border-color: var(--red); }
 
 /* Saved sudokus. The menu stays in reach at the bottom, however long the list is */
-#saved-screen { padding-bottom: 90px; }
+#saved-screen { padding-bottom: 110px; }
 #saved-screen .menu {
   position: fixed;
-  inset: auto 0 0;
-  justify-content: center;
-  padding: 12px;
-  background: var(--background);
+  bottom: 14px;
 }
 #saved-title { outline: none; }
 #saved-list { margin: 0; padding: 0; list-style: none; }

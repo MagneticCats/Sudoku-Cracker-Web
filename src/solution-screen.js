@@ -7,6 +7,7 @@ export function createSolutionScreen({ onEdit, onSaved, onNew }) {
   const titleElement = document.querySelector("#solution-title");
   const hintElement = document.querySelector("#hint");
   const modeButton = document.querySelector("#mode");
+  const modeLabel = document.querySelector("#mode span");
 
   let state = null;
 
@@ -38,7 +39,8 @@ export function createSolutionScreen({ onEdit, onSaved, onNew }) {
     hintElement.textContent = solvable && !showAll ? "Tap cells to expose values" : "";
     modeButton.hidden = !solvable;
     modeButton.disabled = allRevealed(state);
-    modeButton.textContent = showAll ? "Show hints" : "Show solution";
+    modeLabel.textContent = showAll ? "Hints" : "Solution";
+    modeButton.setAttribute("aria-label", showAll ? "Show hints" : "Show solution");
   }
 
   modeButton.addEventListener("click", () => update(toggleMode(state)));
