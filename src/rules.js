@@ -21,3 +21,10 @@ const PEERS = Array.from({ length: 81 }, (_, cell) => {
 
 // Can this digit go here without repeating in the row, column or box?
 export const fits = (grid, cell, digit) => PEERS[cell].every((peer) => grid[peer] !== digit);
+
+// Is this 81 cells, each 0 to 9, with nothing repeated in a row, column or box?
+// It may still have no solution. Used to check anything that comes from outside the app.
+export const isLegalGrid = (grid) =>
+  Array.isArray(grid) && grid.length === 81
+  && grid.every((digit) => Number.isInteger(digit) && digit >= 0 && digit <= 9)
+  && grid.every((digit, cell) => digit === 0 || fits(grid, cell, digit));

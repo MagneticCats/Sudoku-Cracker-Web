@@ -22,10 +22,13 @@ function makeSmallGrid(grid) {
   return element;
 }
 
-export function createSavedScreen({ onOpen, onDelete, onBack, onNew }) {
+export function createSavedScreen({ onOpen, onDelete, onBack, onNew, onExport, onImport }) {
   const titleElement = document.querySelector("#saved-title");
   const listElement = document.querySelector("#saved-list");
   const emptyElement = document.querySelector("#saved-empty");
+  const messageElement = document.querySelector("#saved-message");
+  const exportButton = document.querySelector("#export");
+  const fileInput = document.querySelector("#import-file");
 
   function makeItem(entry) {
     const when = formatDate(entry.created);
@@ -52,10 +55,21 @@ export function createSavedScreen({ onOpen, onDelete, onBack, onNew }) {
 
   document.querySelector("#saved-back").addEventListener("click", onBack);
   document.querySelector("#saved-new").addEventListener("click", onNew);
+  exportButton.addEventListener("click", onExport);
+
+  // The button stands in for the browser's own file chooser, which can't be styled to match
+  document.querySelector("#import").addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", async () => {
+    const [file] = fileInput.files;
+    if (file) await onImport(file);
+    fileInput.value = ""; // So that choosing the same file again works
+  });
 
   return {
     focus: () => titleElement.focus(),
-    show(entries, canSave) {
+    show(entries, canSave, message = "") {
+      messageElement.textContent = message;
+      exportButton.disabled = entries.length === 0;
       listElement.replaceChildren(...entries.map(makeItem));
       emptyElement.hidden = entries.length > 0 && canSave;
       emptyElement.textContent = canSave
