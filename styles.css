@@ -90,7 +90,7 @@ button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 
 .menu {
   display: flex;
-  gap: 6px;
+  gap: 2px;
   padding: 4px 18px;
   border: 3px solid var(--blue);
   border-radius: 999px;
@@ -154,7 +154,7 @@ dialog button { margin: 12px 4px 0; }
   position: fixed;
   bottom: 14px;
 }
-#saved-title { outline: none; }
+#saved-title, #about-title { outline: none; }
 #saved-list { margin: 0; padding: 0; list-style: none; }
 #saved-list li { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
 .open {
@@ -171,8 +171,22 @@ dialog button { margin: 12px 4px 0; }
 .small { --cell: 22px; --gap: 3px; }
 .small .cell { display: grid; place-items: center; font-size: 15px; }
 
-/* Only the narrowest phones, where the saved list would otherwise be too wide */
+/* About */
+#about-screen p { max-width: 380px; margin: 10px 24px; line-height: 1.45; }
+#about-screen .developer { margin: 14px 0 0; color: var(--blue); }
+#about-screen .small-print { margin: 2px 16px 0; font-size: 0.8rem; }
+#about-screen .menu { margin-top: 18px; }
+#cat { margin: 12px 0; padding: 8px; border: 0; border-radius: 18px; background: transparent; }
+#cat img { display: block; }
+
+@media (prefers-color-scheme: dark) {
+  #about-screen .developer { color: var(--light-blue); } /* As in the original */
+}
+
+/* Only the narrowest phones, where the saved list and menu would otherwise be too wide */
 @media (max-width: 359px) {
   .small { --cell: 18px; }
   .small .cell { font-size: 12px; }
+  .menu { padding: 4px 10px; }
+  .tool { min-width: 50px; }
 }
