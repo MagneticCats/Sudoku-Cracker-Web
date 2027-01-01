@@ -25,6 +25,8 @@
     <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19zM14.5 6l3.5 3.5"/></symbol>
     <symbol id="icon-saved" viewBox="0 0 24 24"><path d="M3 6.500A1.5 1.5 0 0 1 4.5 5H9l2 2.500h8.500A1.5 1.5 0 0 1 21 9v8.500a1.5 1.5 0 0 1-1.5 1.500h-15A1.5 1.5 0 0 1 3 17.500z"/></symbol>
     <symbol id="icon-new" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="icon-export" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
+    <symbol id="icon-import" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 14v4.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
     <symbol id="icon-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol>
     <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
     <symbol id="icon-delete" viewBox="0 0 24 24"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.5 7 20h10l1-13.500M10 10.500v5.500M14 10.500v5.5"/></symbol>
@@ -69,12 +71,16 @@
 
   <main id="saved-screen" hidden>
     <h1 id="saved-title" tabindex="-1">Saved Sudokus</h1>
+    <p id="saved-message" aria-live="polite"></p>
     <p id="saved-empty"></p>
     <ul id="saved-list"></ul>
 
     <div class="menu">
       <button id="saved-back" type="button" class="tool"><svg><use href="#icon-back"/></svg><span>Back</span></button>
       <button id="saved-new" type="button" class="tool"><svg><use href="#icon-new"/></svg><span>New</span></button>
+      <button id="export" type="button" class="tool"><svg><use href="#icon-export"/></svg><span>Export</span></button>
+      <button id="import" type="button" class="tool"><svg><use href="#icon-import"/></svg><span>Import</span></button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
     </div>
   </main>
 

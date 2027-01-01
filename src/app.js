@@ -5,8 +5,9 @@ import { createEntryScreen } from "./entry-screen.js";
 import { createSavedScreen } from "./saved-screen.js";
 import { createSolutionScreen } from "./solution-screen.js";
 import { createStore } from "./store.js";
+import { describeImport, readExport, writeExport } from "./transfer.js";
 
-const makeId = () => crypto.randomUUID();
+const MAX_FILE_SIZE = 5_000_000; // In bytes. Browsers give the app about this much room to save
 
 // Some browser settings block even looking at localStorage
 function findStorage() {
@@ -19,7 +20,7 @@ function findStorage() {
 
 const store = createStore(findStorage());
 const restored = store.loadCurrent();
-let currentId = restored?.id ?? makeId();
+let currentId = restored?.id ?? null; // Null until the sudoku being entered is first saved
 
 const elements = {
   entry: document.querySelector("#entry-screen"),
@@ -37,7 +38,16 @@ function show(name) {
   screens[name].focus();
 }
 
-const save = (solved) => store.save({ id: currentId, grid: screens.entry.grid(), solved }, Date.now());
+// Saves the sudoku being entered. Returns whether it worked.
+function save(solved) {
+  const grid = screens.entry.grid();
+  const result = store.save({ id: currentId, grid, solved }, Date.now());
+  if (result.id !== currentId) {
+    currentId = result.id;
+    store.saveCurrent({ id: currentId, grid });
+  }
+  return result.ok;
+}
 
 function setCurrent(id, grid) {
   currentId = id;
@@ -48,7 +58,7 @@ async function startNew() {
   // Normally the old sudoku is saved. If the browser refuses, don't throw it away without asking.
   if (!save() && !(await confirm("Start a new sudoku?",
     "Your browser isn't letting the app save, so the numbers you entered will be lost.", "Clear grid"))) return;
-  setCurrent(makeId());
+  setCurrent(null);
   show("entry");
 }
 
@@ -57,6 +67,28 @@ function openSaved() {
   previous = current;
   screens.saved.show(store.all(), canSave);
   show("saved");
+}
+
+// Hands the browser a file to download. Nothing leaves the device.
+function exportSaved() {
+  const now = new Date();
+  const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  const url = URL.createObjectURL(new Blob([writeExport(store.all())], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `sudoku-cracker-${date}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000); // Once the browser has surely finished with it
+}
+
+// Returns a message saying what happened
+async function importFile(file) {
+  if (file.size > MAX_FILE_SIZE) return "That file is too large to be a Sudoku Cracker export.";
+  const contents = await file.text().then(readExport, () => null);
+  if (contents === null) return "That isn't a Sudoku Cracker export, or it's damaged. Nothing was added.";
+  const { ok, added, duplicates } = store.add(contents.sudokus);
+  if (!ok) return "Your browser couldn't save these sudokus. Nothing was added.";
+  return describeImport({ added, duplicates, invalid: contents.invalid });
 }
 
 function openAbout() {
@@ -95,7 +127,7 @@ const screens = {
       const deleted = store.remove(entry.id);
       if (deleted && entry.id === currentId) {
         // Otherwise the sudoku we just deleted would be saved again later
-        setCurrent(makeId());
+        setCurrent(null);
         previous = "entry";
       }
       screens.saved.show(store.all(), deleted);
@@ -103,6 +135,12 @@ const screens = {
     },
     onBack: () => show(previous),
     onNew: startNew,
+    onExport: exportSaved,
+    async onImport(file) {
+      const message = await importFile(file);
+      screens.saved.show(store.all(), true, message);
+      window.scrollTo(0, 0); // Where the message is
+    },
   }),
 
   about: createAboutScreen({ onBack: () => show(previous) }),
