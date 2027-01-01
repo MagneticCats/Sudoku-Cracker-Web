@@ -3,7 +3,7 @@
 import { createGrid } from "./grid-view.js";
 import { allRevealed, isShown, newSolution, reveal, toggleMode } from "./solution.js";
 
-export function createSolutionScreen({ onEdit, onSaved, onNew }) {
+export function createSolutionScreen({ onEdit, onSaved, onNew, onAbout }) {
   const titleElement = document.querySelector("#solution-title");
   const hintElement = document.querySelector("#hint");
   const modeButton = document.querySelector("#mode");
@@ -46,6 +46,7 @@ export function createSolutionScreen({ onEdit, onSaved, onNew }) {
   modeButton.addEventListener("click", () => update(toggleMode(state)));
   document.querySelector("#edit").addEventListener("click", onEdit);
   document.querySelector("#solution-saved").addEventListener("click", onSaved);
+  document.querySelector("#solution-about").addEventListener("click", onAbout);
   document.querySelector("#solution-new").addEventListener("click", onNew);
 
   return {

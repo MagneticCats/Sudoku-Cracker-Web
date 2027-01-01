@@ -25,6 +25,7 @@
     <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m4 20 1-4.500L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19zM14.5 6l3.5 3.5"/></symbol>
     <symbol id="icon-saved" viewBox="0 0 24 24"><path d="M3 6.500A1.5 1.5 0 0 1 4.5 5H9l2 2.500h8.500A1.5 1.5 0 0 1 21 9v8.500a1.5 1.5 0 0 1-1.5 1.500h-15A1.5 1.5 0 0 1 3 17.500z"/></symbol>
     <symbol id="icon-new" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="icon-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol>
     <symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol>
     <symbol id="icon-delete" viewBox="0 0 24 24"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.5 7 20h10l1-13.500M10 10.500v5.500M14 10.500v5.5"/></symbol>
   </svg>
@@ -43,6 +44,7 @@
       <button id="solve" type="button" class="tool"><svg><use href="#icon-solve"/></svg><span>Solve</span></button>
       <button id="saved" type="button" class="tool"><svg><use href="#icon-saved"/></svg><span>Saved</span></button>
       <button id="new" type="button" class="tool"><svg><use href="#icon-new"/></svg><span>New</span></button>
+      <button id="about" type="button" class="tool"><svg><use href="#icon-about"/></svg><span>About</span></button>
     </div>
   </main>
 
@@ -61,6 +63,7 @@
       <button id="edit" type="button" class="tool"><svg><use href="#icon-edit"/></svg><span>Edit</span></button>
       <button id="solution-saved" type="button" class="tool"><svg><use href="#icon-saved"/></svg><span>Saved</span></button>
       <button id="solution-new" type="button" class="tool"><svg><use href="#icon-new"/></svg><span>New</span></button>
+      <button id="solution-about" type="button" class="tool"><svg><use href="#icon-about"/></svg><span>About</span></button>
     </div>
   </main>
 
@@ -72,6 +75,23 @@
     <div class="menu">
       <button id="saved-back" type="button" class="tool"><svg><use href="#icon-back"/></svg><span>Back</span></button>
       <button id="saved-new" type="button" class="tool"><svg><use href="#icon-new"/></svg><span>New</span></button>
+    </div>
+  </main>
+
+  <main id="about-screen" hidden>
+    <h1 id="about-title" tabindex="-1">About</h1>
+
+    <p class="developer">Developed by Magnetic Cats</p>
+    <p class="developer small-print">An independent developer from Melbourne, Australia</p>
+    <button id="cat" type="button" aria-label="Magnetic Cats logo. Plays a meow.">
+      <img src="images/magnetic-cats.png" alt="" width="240" height="175">
+    </button>
+
+    <p>Sudoku Cracker was originally an iPhone, iPad and Mac app (2021–2024). This web version was rebuilt in 2026 with help from AI.</p>
+    <p>There are no ads, no tracking, and no data is uploaded anywhere. Everything stays on your device.</p>
+
+    <div class="menu">
+      <button id="about-back" type="button" class="tool"><svg><use href="#icon-back"/></svg><span>Back</span></button>
     </div>
   </main>
 

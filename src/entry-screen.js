@@ -4,7 +4,7 @@ import { choose, clear, countEntries, newEntry, optionsFor, select } from "./ent
 import { createGrid } from "./grid-view.js";
 import { DIGITS } from "./rules.js";
 
-export function createEntryScreen({ grid: startingGrid, onChange, onSolve, onSaved, onNew }) {
+export function createEntryScreen({ grid: startingGrid, onChange, onSolve, onSaved, onNew, onAbout }) {
   const countElement = document.querySelector("#count");
   const messageElement = document.querySelector("#message");
   const optionsElement = document.querySelector("#options");
@@ -96,6 +96,7 @@ export function createEntryScreen({ grid: startingGrid, onChange, onSolve, onSav
     onSolve(state.grid);
   });
   document.querySelector("#saved").addEventListener("click", onSaved);
+  document.querySelector("#about").addEventListener("click", onAbout);
   newButton.addEventListener("click", onNew);
 
   render();

@@ -1,5 +1,6 @@
 // Starts the app, switches between its screens, and decides when sudokus are saved.
 
+import { createAboutScreen } from "./about-screen.js";
 import { createEntryScreen } from "./entry-screen.js";
 import { createSavedScreen } from "./saved-screen.js";
 import { createSolutionScreen } from "./solution-screen.js";
@@ -24,9 +25,10 @@ const elements = {
   entry: document.querySelector("#entry-screen"),
   solution: document.querySelector("#solution-screen"),
   saved: document.querySelector("#saved-screen"),
+  about: document.querySelector("#about-screen"),
 };
 let current = "entry";
-let beforeSaved = "entry"; // Where the Back button on the saved screen leads
+let previous = "entry"; // Where the Back button on the saved and About screens leads
 
 function show(name) {
   current = name;
@@ -52,9 +54,14 @@ async function startNew() {
 
 function openSaved() {
   const canSave = save();
-  beforeSaved = current;
+  previous = current;
   screens.saved.show(store.all(), canSave);
   show("saved");
+}
+
+function openAbout() {
+  previous = current;
+  show("about");
 }
 
 const screens = {
@@ -67,12 +74,14 @@ const screens = {
     },
     onSaved: openSaved,
     onNew: startNew,
+    onAbout: openAbout,
   }),
 
   solution: createSolutionScreen({
     onEdit: () => show("entry"),
     onSaved: openSaved,
     onNew: startNew,
+    onAbout: openAbout,
   }),
 
   saved: createSavedScreen({
@@ -87,14 +96,16 @@ const screens = {
       if (deleted && entry.id === currentId) {
         // Otherwise the sudoku we just deleted would be saved again later
         setCurrent(makeId());
-        beforeSaved = "entry";
+        previous = "entry";
       }
       screens.saved.show(store.all(), deleted);
       screens.saved.focus();
     },
-    onBack: () => show(beforeSaved),
+    onBack: () => show(previous),
     onNew: startNew,
   }),
+
+  about: createAboutScreen({ onBack: () => show(previous) }),
 };
 
 // Asks a yes/no question. The answer is false if the user cancels or presses Escape.
